@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "lesson": {
+    "id": "L01",
+    "number": 1,
+    "title": "Lektion 1",
+    "book": "Im Berufssprachkurs C1"
+  },
+  "words": [
+    {
+      "id": "L01-schuetzen",
+      "type": "verb",
+      "lemma": "schützen",
+      "meaningFa": "محافظت کردن (از)",
+      "definitionDe": "dafür sorgen, dass jemandem oder etwas kein Schaden entsteht",
+      "page": null,
+      "prepositions": [
+        {
+          "pattern": "jdn./etw. (Akk.) vor jdm./etw. (Dat.) schützen",
+          "preposition": "vor",
+          "case": "Dativ",
+          "question": "Wovor? / Vor wem?",
+          "example": "Wovor sollten Bewerber ihre persönlichen Daten schützen? – Vor allem vor dem Zugriff unbekannter Dritter."
+        }
+      ],
+      "verbForms": {
+        "praeteritum": { "form": "schützte", "example": "Früher schützten viele Bewerber ihre Daten kaum vor dem Zugriff Dritter." },
+        "perfekt": { "form": "hat geschützt", "example": "Die Personalabteilung hat die Bewerbungsunterlagen konsequent vor unbefugtem Zugriff geschützt." },
+        "konjunktivII": { "form": "würde schützen", "example": "Würden Bewerber ihre Angaben in Karrierenetzwerken besser schützen, käme es seltener zu Datenmissbrauch." },
+        "passiv": { "form": "wird geschützt / wurde geschützt / ist geschützt worden", "example": "Sensible Angaben im Lebenslauf werden durch strenge Datenschutzregeln vor Missbrauch geschützt." }
+      },
+      "nominalization": {
+        "form": "der Schutz (vor + Dat.)",
+        "example": "Der Schutz der Privatsphäre vor unerwünschten Einblicken gewinnt bei der Stellensuche zunehmend an Bedeutung."
+      }
+    },
+    {
+      "id": "L01-sich-bewerben",
+      "type": "verb",
+      "lemma": "sich bewerben",
+      "meaningFa": "درخواست دادن (برای کار)",
+      "definitionDe": "sich schriftlich oder persönlich um eine Stelle oder einen Platz bemühen",
+      "page": null,
+      "prepositions": [
+        {
+          "pattern": "sich um etw. (Akk.) bewerben",
+          "preposition": "um",
+          "case": "Akkusativ",
+          "question": "Worum?",
+          "example": "Worum haben Sie sich beworben? – Um eine Stelle als Projektleiterin im Vertrieb."
+        },
+        {
+          "pattern": "sich bei jdm. (Dat.) bewerben",
+          "preposition": "bei",
+          "case": "Dativ",
+          "question": "Bei wem? / Bei welcher Firma?",
+          "example": "Bei welchem Unternehmen bewerben Sie sich? – Bei einem mittelständischen Maschinenbauunternehmen."
+        }
+      ],
+      "verbForms": {
+        "praeteritum": { "form": "bewarb sich", "example": "Nach ihrer Promotion bewarb sie sich gezielt bei forschungsnahen Unternehmen." },
+        "perfekt": { "form": "hat sich beworben", "example": "Er hat sich bereits auf zahlreiche Stellenanzeigen beworben, ohne eine Einladung zu erhalten." },
+        "konjunktivII": { "form": "würde sich bewerben / bewürbe sich", "example": "Würde ich mich heute noch einmal bewerben, würde ich meine Unterlagen über ein Bewerbungsportal versenden." },
+        "passiv": { "form": null, "note": "Kein Passiv möglich (reflexives Verb)" }
+      },
+      "nominalization": {
+        "form": "die Bewerbung, -en (um + Akk. / bei + Dat.)",
+        "example": "Nach der Bewerbung um die ausgeschriebene Stelle erhielt sie umgehend eine Eingangsbestätigung."
+      }
+    },
+    {
+      "id": "L01-personalabteilung",
+      "type": "noun",
+      "lemma": "Personalabteilung",
+      "article": "die",
+      "pluralShort": "-en",
+      "plural": "die Personalabteilungen",
+      "meaningFa": "بخش منابع انسانی",
+      "definitionDe": "Abteilung in einem Unternehmen, die für Mitarbeiter, Einstellungen und Bewerbungen zuständig ist",
+      "page": null,
+      "example": "Die Personalabteilung sichtet alle eingehenden Bewerbungen, bevor sie an die Fachabteilungen weitergeleitet werden."
+    },
+    {
+      "id": "L01-gezielt",
+      "type": "adjective",
+      "lemma": "gezielt",
+      "meaningFa": "هدفمند",
+      "definitionDe": "genau auf ein bestimmtes Ziel ausgerichtet",
+      "page": null,
+      "example": "Wer sich gezielt bewirbt, statt unzählige Standardschreiben zu versenden, erhöht seine Chancen deutlich."
+    },
+    {
+      "id": "L01-eine-rolle-spielen",
+      "type": "expression",
+      "lemma": "eine Rolle spielen",
+      "meaningFa": "نقش داشتن، مهم بودن",
+      "definitionDe": "wichtig sein, Einfluss auf etwas haben",
+      "page": null,
+      "example": "Bei der Auswahl der Bewerber spielt neben der Qualifikation auch die Persönlichkeit eine entscheidende Rolle."
+    }
+  ]
+}

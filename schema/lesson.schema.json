@@ -1,0 +1,293 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "lesson": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "number": {
+          "type": "number"
+        },
+        "title": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "book": {
+          "type": "string",
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "id",
+        "number",
+        "title",
+        "book"
+      ]
+    },
+    "words": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/word"
+      }
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "lesson",
+    "words"
+  ],
+  "definitions": {
+    "form": {
+      "type": "object",
+      "properties": {
+        "form": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "example": {
+          "type": "string",
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "form",
+        "example"
+      ]
+    },
+    "nullable": {
+      "if": {
+        "properties": {
+          "form": {
+            "type": "null"
+          }
+        }
+      },
+      "then": {
+        "type": "object",
+        "properties": {
+          "form": {
+            "type": "null"
+          },
+          "note": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "form",
+          "note"
+        ]
+      },
+      "else": {
+        "type": "object",
+        "properties": {
+          "form": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "example": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "form",
+          "example"
+        ]
+      }
+    },
+    "word": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "type": {
+          "enum": [
+            "verb",
+            "noun",
+            "adjective",
+            "adverb",
+            "expression",
+            "nomen-verb"
+          ]
+        },
+        "lemma": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "meaningFa": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "definitionDe": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "page": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "prepositions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "pattern": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "preposition": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "case": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "question": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "example": {
+                "type": "string",
+                "pattern": "\\S"
+              }
+            },
+            "required": [
+              "pattern",
+              "preposition",
+              "case",
+              "question",
+              "example"
+            ]
+          }
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "lemma",
+        "meaningFa",
+        "definitionDe"
+      ],
+      "allOf": [
+        {
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "enum": [
+                "verb",
+                "noun",
+                "adjective",
+                "adverb",
+                "expression",
+                "nomen-verb"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "verb"
+              }
+            }
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "verbForms": {
+                "type": "object",
+                "properties": {
+                  "praeteritum": {
+                    "$ref": "#/definitions/form"
+                  },
+                  "perfekt": {
+                    "$ref": "#/definitions/form"
+                  },
+                  "konjunktivII": {
+                    "$ref": "#/definitions/form"
+                  },
+                  "passiv": {
+                    "$ref": "#/definitions/nullable"
+                  }
+                },
+                "required": [
+                  "praeteritum",
+                  "perfekt",
+                  "konjunktivII",
+                  "passiv"
+                ]
+              },
+              "nominalization": {
+                "$ref": "#/definitions/nullable"
+              }
+            },
+            "required": [
+              "verbForms",
+              "nominalization"
+            ]
+          },
+          "else": {
+            "type": "object",
+            "properties": {
+              "example": {
+                "type": "string",
+                "pattern": "\\S"
+              }
+            },
+            "required": [
+              "example"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "noun"
+              }
+            }
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "article": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "plural": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "pattern": "\\S"
+              },
+              "pluralShort": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "article",
+              "plural"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}
