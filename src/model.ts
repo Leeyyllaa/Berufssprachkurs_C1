@@ -32,7 +32,14 @@ export type Word = {
       verbForms: { praeteritum: Form; perfekt: Form; konjunktivII: Form; passiv: OptionalForm }
       nominalization: OptionalForm
     }
-  | { type: 'noun'; article: string; plural: string | null; pluralShort?: string; example: string }
+  | {
+      type: 'noun'
+      article: string
+      plural: string | null
+      pluralShort?: string
+      verbOrigin?: { verb: string; example: string }
+      example: string
+    }
   | { type: Exclude<Kind, 'verb' | 'noun'>; example: string }
 )
 export type Lesson = {

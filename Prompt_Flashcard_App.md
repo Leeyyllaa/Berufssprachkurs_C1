@@ -128,6 +128,7 @@ Field rules:
 - Required for every word: `id` (unique, stable), `type`, `lemma`, `meaningFa`, `definitionDe`. `page` is optional (number or null).
 - `type` is one of: `verb`, `noun`, `adjective`, `adverb`, `expression`, `nomen-verb` (Nomen-Verb-Verbindung). Show it as a German badge (Verb, Nomen, Adjektiv, Adverb, Ausdruck, Nomen-Verb-Verbindung).
 - Nouns: `article` and `plural` required, `pluralShort` optional, `prepositions` optional, `example` required. Some nouns have no plural: allow `"plural": null` and show "kein Plural".
+- Nouns may also include `verbOrigin`. When present, it must be an object with two required, non-blank strings, `verb` and `example`. For “die Durchführung”, use `"verbOrigin": { "verb": "durchführen", "example": "Sie hat mehrere Projekte im Bereich Compliance durchgeführt." }`.
 - Verbs: `verbForms` (praeteritum, perfekt, konjunktivII, passiv) and `nominalization` required; `prepositions` optional (array, can have several). If `passiv.form` or `nominalization.form` is null, show the `note` text instead.
 - All other types: `example` required, `prepositions` optional.
 - Unknown extra fields are ignored, not an error (so I can extend the format later).
@@ -142,7 +143,7 @@ Front side:
 
 Back side (tap the card to flip; tap again to flip back), in this order, all German, each example sentence in italics under its form:
 - "Erklärung": `definitionDe`
-- Nouns: "Plural", then prepositions if any, then "Beispiel"
+- Nouns: If `verbOrigin` is present, show "Vom Verb" immediately after "Erklärung", with the verb and its example sentence in italics on the line below the verb. Omit the entire section when absent. Then show "Plural", prepositions if any, and "Beispiel".
 - Verbs: "Präposition" block for each preposition (pattern, Kasus, Frage, Beispiel), then "Präteritum", "Perfekt", "Konjunktiv II", "Passiv", "Nominalisierung" – each with form + example
 - Others: prepositions if any, then "Beispiel"
 - At the bottom: two big buttons "✗ Nicht gewusst" and "✓ Gewusst". Also support swipe right = Gewusst, swipe left = Nicht gewusst.
@@ -188,6 +189,6 @@ Store per word: `status` (neu / gewusst / nicht gewusst = last result), `timesSe
 ## 8. Quality
 
 - Include the JSON above as `samples/lektion-01-beispiel.json` for testing (it is only a test file, not the real lesson).
-- Unit tests for: JSON validation, import merge logic, review queue logic.
+- Unit tests for JSON validation, import merge logic, review queue logic and noun cards with and without `verbOrigin`. Check malformed `verbOrigin` values, section order and italic example rendering.
 - Clean, calm design, mobile-first (test at 375px width), works in portrait.
 - When done, tell me: how to run it locally, how to deploy to GitHub Pages, the final URL format, and how to install it on my phone.

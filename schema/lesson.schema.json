@@ -279,6 +279,20 @@
               },
               "pluralShort": {
                 "type": "string"
+              },
+              "verbOrigin": {
+                "type": "object",
+                "properties": {
+                  "verb": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "example": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  }
+                },
+                "required": ["verb", "example"]
               }
             },
             "required": [

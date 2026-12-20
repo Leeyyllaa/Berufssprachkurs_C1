@@ -18,7 +18,7 @@ function Section({
     </section>
   )
 }
-function Details({ w }: { w: Word }) {
+export function Details({ w }: { w: Word }) {
   const forms =
     w.type === 'verb'
       ? ([
@@ -32,6 +32,11 @@ function Details({ w }: { w: Word }) {
   return (
     <>
       <Section title="Erklärung">{w.definitionDe}</Section>
+      {w.type === 'noun' && w.verbOrigin && (
+        <Section title="Vom Verb" example={w.verbOrigin.example}>
+          {w.verbOrigin.verb}
+        </Section>
+      )}
       {w.type === 'noun' && <Section title="Plural">{w.plural ?? 'kein Plural'}</Section>}
       {w.prepositions?.map((p, i) => (
         <Section key={i} title="Präposition" example={p.example}>
